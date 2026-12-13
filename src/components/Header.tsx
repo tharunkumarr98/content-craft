@@ -22,7 +22,7 @@ const Header = () => {
     { path: "/", label: "Home" },
     { path: "/articles", label: "Articles" },
     { path: "/tips", label: "Tips" },
-    { path: "/dashboards", label: "Dashboards" },
+    { path: "/dashboards", label: "Showcase" },
     { path: "/about", label: "About" },
   ];
 

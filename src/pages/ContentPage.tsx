@@ -60,7 +60,7 @@ const ContentPage = ({ type }: ContentPageProps) => {
       case "tip":
         return "Tips & Tricks";
       case "dashboard":
-        return "Dashboards";
+        return "Showcase";
     }
   };
 

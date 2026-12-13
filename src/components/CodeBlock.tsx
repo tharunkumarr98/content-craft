@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
+import { registerCodeLanguages } from "@/lib/code-languages";
 import { Check, Copy } from "lucide-react";
 
 interface CodeBlockProps {
@@ -7,22 +8,51 @@ interface CodeBlockProps {
   children: string;
 }
 
-// Map custom language identifiers to Prism-supported ones
+registerCodeLanguages(SyntaxHighlighter);
+
+// Map the language names used in posts (```DAX, ```M, ```C# ...) to registered grammars.
 const languageMap: Record<string, string> = {
-  powerquery: "powerquery",
+  dax: "dax",
   m: "powerquery",
-  dax: "javascript", // DAX has similar syntax to JS
   pq: "powerquery",
-  kql: "sql", // KQL similar to SQL
-  powershell: "powershell",
-  ps1: "powershell",
-  shell: "bash",
-  cli: "bash",
-  powerfx: "javascript", // PowerFx similar to Excel/JS syntax
-  fx: "javascript",
+  powerquery: "powerquery",
+  "power-query": "powerquery",
+  sql: "sql",
+  tsql: "sql",
+  "t-sql": "sql",
+  kql: "kusto",
+  kusto: "kusto",
+  python: "python",
+  py: "python",
+  pyspark: "python",
+  "c#": "csharp",
+  cs: "csharp",
+  csharp: "csharp",
+  tmdl: "tmdl",
+  expression: "expression",
+  "pipeline-expression": "expression",
+  powerfx: "excel-formula",
+  fx: "excel-formula",
+  excel: "excel-formula",
   url: "uri",
+  uri: "uri",
   html: "markup",
   htm: "markup",
+  xml: "markup",
+  json: "json",
+  yaml: "yaml",
+  yml: "yaml",
+  bash: "bash",
+  sh: "bash",
+  shell: "bash",
+  cli: "bash",
+  powershell: "powershell",
+  ps1: "powershell",
+  javascript: "javascript",
+  js: "javascript",
+  typescript: "typescript",
+  ts: "typescript",
+  css: "css",
 };
 
 // Custom theme with high contrast colors
@@ -91,13 +121,20 @@ const customTheme: { [key: string]: React.CSSProperties } = {
   regex: { color: "#7ee787" },
   important: { color: "#ffa657", fontWeight: "bold" },
   variable: { color: "#ffa657" },
+  // DAX, Power Query and TMDL specific tokens
+  "data-field": { color: "#7ee787" },
+  measure: { color: "#ffa657" },
+  "quoted-identifier": { color: "#7ee787" },
+  "data-type": { color: "#79c0ff" },
+  null: { color: "#79c0ff" },
+  decorator: { color: "#d2a8ff" },
   bold: { fontWeight: "bold" },
   italic: { fontStyle: "italic" },
 };
 
 const CodeBlock = ({ language = "text", children }: CodeBlockProps) => {
   const [copied, setCopied] = useState(false);
-  const mappedLanguage = languageMap[language.toLowerCase()] || language;
+  const mappedLanguage = languageMap[language.toLowerCase()] || "text";
 
   const handleCopy = async () => {
     try {

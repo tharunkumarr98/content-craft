@@ -33,7 +33,7 @@ const ContentDetail = ({ type }: ContentDetailProps) => {
     switch (type) {
       case "article":   return "articles";
       case "tip":       return "tips";
-      case "dashboard": return "dashboards";
+      case "dashboard": return "reports";
     }
   };
 
@@ -74,8 +74,11 @@ const ContentDetail = ({ type }: ContentDetailProps) => {
   // Social share URLs
   const pageUrl    = absoluteUrl(`${getTypeRoute()}/${item.slug}`);
   const cover      = item.coverImage;
+  // LinkedIn and others handle WebP poorly; Medium serves the original PNG/JPG without "format:webp".
   const ogImage    = cover
-    ? (cover.startsWith("http") ? cover : absoluteUrl(cover.startsWith("/") ? cover : `/${cover}`))
+    ? (cover.startsWith("http")
+        ? cover.replace(/(miro\.medium\.com\/v2\/[^ ]*?)\/format:webp\//, "$1/")
+        : absoluteUrl(cover.startsWith("/") ? cover : `/${cover}`))
     : DEFAULT_OG_IMAGE;
   const jsonLd = {
     "@context": "https://schema.org",

@@ -115,8 +115,10 @@ const MarkdownRenderer = ({ content }: MarkdownRendererProps) => {
             );
           },
             code: ({ className, children, ...props }) => {
-            const match = /language-(\w+)/.exec(className || "");
-            const isInline = !match && !className;
+            // \S+ (not \w+) so names like "C#" survive. A fenced block with no language
+            // has no class, so treat anything multi-line as a block too.
+            const match = /language-(\S+)/.exec(className || "");
+            const isInline = !match && !className && !String(children).includes("\n");
             
             if (isInline) {
               return <code {...props}>{children}</code>;

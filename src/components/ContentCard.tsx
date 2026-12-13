@@ -66,7 +66,7 @@ const ContentCard = ({ item }: ContentCardProps) => {
 
             <span className="text-primary text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
               {isDashboard ? (
-                <>View dashboard <ExternalLink className="h-4 w-4" /></>
+                <>View report <ExternalLink className="h-4 w-4" /></>
               ) : (
                 <>Read more <ArrowRight className="h-4 w-4" /></>
               )}
@@ -74,12 +74,12 @@ const ContentCard = ({ item }: ContentCardProps) => {
           </div>
         </div>
 
-        {/* Cover image — only rendered when frontmatter sets `image:` */}
-        {item.image && (
+        {/* Cover image: frontmatter `image:`, else the first image in the post */}
+        {item.coverImage && (
           <div className="hidden sm:flex items-center justify-center flex-shrink-0 pr-5 py-5">
             <div className="w-36 md:w-44 aspect-video overflow-hidden rounded-xl border border-border/40 bg-muted flex-shrink-0">
               <img
-                src={item.image}
+                src={item.coverImage}
                 alt=""
                 loading="lazy"
                 className="w-full h-full object-cover object-center"

@@ -80,7 +80,7 @@ const SearchPalette = () => {
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Search articles, tips, dashboards..." />
+        <CommandInput placeholder="Search articles, tips, reports..." />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
 
@@ -123,7 +123,7 @@ const SearchPalette = () => {
           )}
 
           {dashboards.length > 0 && (
-            <CommandGroup heading="Dashboards">
+            <CommandGroup heading="Showcase">
               {dashboards.map(item => (
                 <CommandItem
                   key={item.slug}

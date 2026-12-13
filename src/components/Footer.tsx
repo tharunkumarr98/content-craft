@@ -27,7 +27,7 @@ const Footer = () => {
                 Tips & Tricks
               </Link>
               <Link to="/dashboards" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Dashboards
+                Showcase
               </Link>
               <Link to="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 About
