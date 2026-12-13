@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Manual only: the live site is deployed by Vercel from main. Running this on every push
+# also pushed to gh-pages, which made Vercel attempt a second (failing) deploy.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
     
 permissions:
   contents: write
