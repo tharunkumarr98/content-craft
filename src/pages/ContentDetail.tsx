@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import PowerBIEmbed from "@/components/PowerBIEmbed";
 import { Helmet } from "react-helmet-async";
 import { Calendar, Clock, ArrowLeft, Linkedin, Twitter, BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -9,6 +10,7 @@ import ContactCTA from "@/components/ContactCTA";
 import Comments from "@/components/Comments";
 import ContentCard from "@/components/ContentCard";
 import ReadingProgress from "@/components/ReadingProgress";
+import { SITE_NAME, DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/site";
 import { getContentBySlug, getContentByType, getArticles, ContentType } from "@/lib/content";
 
 interface ContentDetailProps {
@@ -70,7 +72,28 @@ const ContentDetail = ({ type }: ContentDetailProps) => {
   const nextInSeries = seriesIndex < seriesItems.length - 1 ? seriesItems[seriesIndex + 1] : null;
 
   // Social share URLs
-  const pageUrl    = typeof window !== "undefined" ? window.location.href : "";
+  const pageUrl    = absoluteUrl(`${getTypeRoute()}/${item.slug}`);
+  const cover      = item.coverImage;
+  const ogImage    = cover
+    ? (cover.startsWith("http") ? cover : absoluteUrl(cover.startsWith("/") ? cover : `/${cover}`))
+    : DEFAULT_OG_IMAGE;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: item.title,
+    description: item.summary,
+    image: [ogImage],
+    datePublished: item.date,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    keywords: item.tags.join(", "),
+    author: {
+      "@type": "Person",
+      name: "Tharun Kumar Ravikrindhi",
+      url: absoluteUrl("/about"),
+    },
+    publisher: { "@type": "Organization", name: SITE_NAME },
+  };
   const shareTitle = encodeURIComponent(item.title);
   const shareUrl   = encodeURIComponent(pageUrl);
   const linkedinShare = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
@@ -87,10 +110,14 @@ const ContentDetail = ({ type }: ContentDetailProps) => {
         <meta property="og:description" content={item.summary} />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={item.date} />
-        {item.image && <meta property="og:image" content={item.image} />}
+        <meta property="og:image" content={ogImage} />
+        <meta name="twitter:title" content={item.title} />
+        <meta name="twitter:description" content={item.summary} />
+        <meta name="twitter:image" content={ogImage} />
         {item.tags.map(tag => (
           <meta key={tag} property="article:tag" content={tag} />
         ))}
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
       <article className="container py-12">
@@ -151,14 +178,8 @@ const ContentDetail = ({ type }: ContentDetailProps) => {
 
         {/* Dashboard embed */}
         {type === "dashboard" && item.embedUrl && (
-          <div className="mb-12 rounded-xl overflow-hidden border border-border shadow-lg">
-            <iframe
-              src={item.embedUrl}
-              className="w-full h-[500px] md:h-[600px]"
-              frameBorder="0"
-              allowFullScreen
-              title={item.title}
-            />
+          <div className="mb-12">
+            <PowerBIEmbed src={item.embedUrl} title={item.title} aspectRatio={item.aspectRatio} />
           </div>
         )}
 

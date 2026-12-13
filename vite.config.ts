@@ -11,6 +11,10 @@ export default defineConfig(({ mode }) => ({
     port: Number(process.env.PORT) || 8080,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  // Prerender build (vite build --ssr): bundle all dependencies so the output runs in plain Node.
+  ssr: {
+    noExternal: true,
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

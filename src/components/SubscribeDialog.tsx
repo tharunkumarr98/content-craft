@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Mail, Loader2 } from "lucide-react";
 import {
   Dialog,
@@ -24,6 +24,10 @@ const SubscribeDialog = ({ trigger }: SubscribeDialogProps) => {
   const [name, setName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  // True when opened by an event (hero button, scroll prompt) rather than this
+  // component's own trigger. Then closing must not move focus back to the trigger,
+  // which sits at the bottom of the page and would make the browser scroll there.
+  const openedViaEvent = useRef(false);
 
   // Persist close preference for 7 days. By default persistence is per-path so
   // closing the dialog on / does not prevent it appearing on /blog. You can
@@ -61,8 +65,11 @@ const SubscribeDialog = ({ trigger }: SubscribeDialogProps) => {
   // `window.dispatchEvent(new CustomEvent('openSubscribeDialog'))` to open it.
   // Respect the user's persisted "do not show" preference.
   useEffect(() => {
-    const onOpenRequest = () => {
-      if (isClosedForUser()) return;
+    const onOpenRequest = (e: Event) => {
+      // Explicit clicks (detail.force) always open; automatic prompts respect the 7-day dismissal.
+      const force = Boolean((e as CustomEvent).detail?.force);
+      if (!force && isClosedForUser()) return;
+      openedViaEvent.current = true;
       setOpen(true);
     };
     window.addEventListener("openSubscribeDialog", onOpenRequest as EventListener);
@@ -128,7 +135,15 @@ const SubscribeDialog = ({ trigger }: SubscribeDialogProps) => {
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent
+        className="sm:max-w-md"
+        onCloseAutoFocus={(e) => {
+          if (openedViaEvent.current) {
+            e.preventDefault();
+            openedViaEvent.current = false;
+          }
+        }}
+      >
         <DialogHeader>
           <DialogTitle>Subscribe to Newsletter</DialogTitle>
           <DialogDescription>

@@ -1,6 +1,7 @@
 ---
 title: "Power BI Smart Table Visual: Excel style Column Filtering, Dynamic Column Headers, Grouping Columns"
 date: "2026-09-13"
+featured: true
 summary: "Overcome the limitations of Power BI Table visual using Smart Table"
 tags: ["Power BI", "Report", "Custom Visual"]
 image: "https://miro.medium.com/v2/resize:fit:1400/format:webp/1*nEC48dBfwvlyoX3DyNN00w.png"

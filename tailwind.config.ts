@@ -58,13 +58,14 @@ export default {
           bg: "hsl(var(--tag-bg))",
           text: "hsl(var(--tag-text))",
         },
+        // Theme-aware brand colours (values switch in .dark, see index.css).
         teal: {
-          DEFAULT: "hsl(183, 23%, 48%)",
-          light: "hsl(183, 25%, 92%)",
+          DEFAULT: "hsl(var(--teal) / <alpha-value>)",
+          light: "hsl(var(--teal-light) / <alpha-value>)",
         },
         anthracite: {
-          DEFAULT: "hsl(220, 20%, 15%)",
-          dark: "hsl(220, 20%, 10%)",
+          DEFAULT: "hsl(var(--anthracite) / <alpha-value>)",
+          dark: "hsl(var(--anthracite-dark) / <alpha-value>)",
         },
         link: {
           DEFAULT: "hsl(var(--link))",

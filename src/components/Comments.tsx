@@ -19,7 +19,6 @@ import { formatDistanceToNow } from "date-fns";
 interface Comment {
   id: string;
   author_name: string;
-  author_email: string | null;
   reaction: string;
   comment: string;
   created_at: string;
@@ -44,6 +43,8 @@ const Comments: React.FC<CommentsProps> = ({ contentSlug, contentType, contentTi
   const [email, setEmail] = useState("");
   const [reaction, setReaction] = useState<string>("👍");
   const [commentText, setCommentText] = useState("");
+  // Honeypot: hidden from people, often filled in by spam bots.
+  const [website, setWebsite] = useState("");
 
   // Fetch comments
   useEffect(() => {
@@ -54,7 +55,8 @@ const Comments: React.FC<CommentsProps> = ({ contentSlug, contentType, contentTi
     try {
       const { data, error } = await supabase
         .from("comments")
-        .select("*")
+        // Only public columns. author_email is never read by the browser.
+        .select("id, author_name, reaction, comment, created_at")
         .eq("content_slug", contentSlug)
         .eq("content_type", contentType)
         .order("created_at", { ascending: false });
@@ -73,6 +75,13 @@ const Comments: React.FC<CommentsProps> = ({ contentSlug, contentType, contentTi
     
     if (!name.trim() || !commentText.trim()) {
       toast.error("Please fill in your name and comment");
+      return;
+    }
+
+    // Silently drop bot submissions that filled the hidden honeypot field.
+    if (website.trim()) {
+      toast.success("Comment posted successfully!");
+      setDialogOpen(false);
       return;
     }
 
@@ -142,6 +151,18 @@ const Comments: React.FC<CommentsProps> = ({ contentSlug, contentType, contentTi
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="name">Name *</Label>
                 <Input

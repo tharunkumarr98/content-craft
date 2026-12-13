@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
@@ -52,7 +53,8 @@ const Header = () => {
   return (
     <header ref={headerRef} className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center space-x-2 flex-shrink-0">
+        <Link to="/" className="flex items-center gap-2 flex-shrink-0" aria-label="TechieTips home">
+          <Logo className="h-7 w-7 text-foreground" />
           <span className="text-xl font-bold text-foreground tracking-tight">
             Techie<span className="text-primary">Tips</span>
           </span>

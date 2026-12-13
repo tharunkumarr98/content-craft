@@ -1,6 +1,7 @@
 ---
 title: "Managed Power BI Semantic Model with 6500+ Measures Smartly"
 date: "2026-06-06"
+featured: true
 summary: "In recent months I got the chance to work on a model that contains 6500+ DAX measures."
 tags: ["Power BI","DAX Measures", "C#"]
 image: "https://miro.medium.com/v2/resize:fit:1400/format:webp/0*b6giLE-9n4X3mdBD"

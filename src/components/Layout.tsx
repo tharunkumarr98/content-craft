@@ -1,5 +1,7 @@
 import { ReactNode, useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { SITE_NAME, DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/site";
 import Header from "./Header";
 import Footer from "./Footer";
 import BackToTop from "./BackToTop";
@@ -54,8 +56,21 @@ const Layout = ({ children }: LayoutProps) => {
     return () => window.removeEventListener("hashchange", onHash);
   }, [location]);
 
+  const canonical = absoluteUrl(location.pathname);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {/* Site-wide SEO defaults. Pages set their own title/description and can override these. */}
+      <Helmet>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@tharunkumarr98" />
+        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
+      </Helmet>
       <Header />
       <main className="flex-1">
         {children}

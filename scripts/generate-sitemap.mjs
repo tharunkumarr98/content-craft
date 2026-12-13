@@ -13,7 +13,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const ROOT      = resolve(__dirname, "..");
-const SITE_URL  = process.env.VITE_SITE_URL?.replace(/\/$/, "") || "https://techietips.dev";
+const SITE_URL  = process.env.VITE_SITE_URL?.replace(/\/$/, "") || "https://www.techietips.co.in";
 
 // Static routes (always in sitemap)
 const staticRoutes = [

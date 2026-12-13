@@ -2,6 +2,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import CodeBlock from "./CodeBlock";
+import ZoomableImage from "./ZoomableImage";
 
 interface MarkdownRendererProps {
   content: string;
@@ -40,6 +41,13 @@ const getSafeEmbedUrl = (src?: string) => {
   }
 
   return null;
+};
+
+// Medium exports every image with the placeholder alt "captionless image".
+// Treat that as "no description" instead of announcing it to screen readers and search engines.
+const cleanAlt = (alt?: string) => {
+  const value = (alt || "").trim();
+  return /^(captionless image|image)$/i.test(value) ? "" : value;
 };
 
 const MarkdownRenderer = ({ content }: MarkdownRendererProps) => {
@@ -86,42 +94,23 @@ const MarkdownRenderer = ({ content }: MarkdownRendererProps) => {
             const id = String(children).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
             return <h4 id={id}>{children}</h4>;
           },
-        img: ({ src, alt }) => {
-            // 1. If it's an external URL, render it exactly as is
-            if (src?.startsWith("http")) {
-              return (
-                <img
-                  src={src}
-                  alt={alt || ""}
-                  className="rounded-xl my-8 max-w-full w-full shadow-md"
-                  loading="lazy" // External images can usually stay lazy
-                />
-              );
+          img: ({ src, alt, width, height }) => {
+            // External images (e.g. Medium CDN) are used as-is; local paths get the site base prepended.
+            let finalSrc = src || "";
+            if (!finalSrc.startsWith("http")) {
+              const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+              let path = finalSrc;
+              if (base !== "" && path.startsWith(base)) path = path.replace(base, "");
+              if (!path.startsWith("/")) path = "/" + path;
+              finalSrc = `${base}${path}`;
             }
-
-            // 2. Handle local images (your existing logic)
-            const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-            let path = src || "";
-
-            if (path.startsWith(base) && base !== "") {
-              path = path.replace(base, "");
-            }
-
-            if (!path.startsWith("/")) {
-              path = "/" + path;
-            }
-
-            const finalSrc = `${base}${path}`;
 
             return (
-              <img
+              <ZoomableImage
                 src={finalSrc}
-                alt={alt || ""}
-                className="rounded-xl my-8 max-w-full w-full shadow-md"
-                loading="eager"
-                onError={(e) => {
-                  console.error("FINAL ATTEMPT URL:", e.currentTarget.src);
-                }}
+                alt={cleanAlt(alt)}
+                width={width}
+                height={height}
               />
             );
           },

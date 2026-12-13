@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 import { Link } from "react-router-dom";
 import Connect from "./Connect";
 
@@ -7,8 +8,9 @@ const Footer = () => {
       <div className="container py-16">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
-            <Link to="/" className="inline-block text-xl font-bold text-foreground tracking-tight">
-              Techie<span className="text-primary">Tips</span>
+            <Link to="/" className="inline-flex items-center gap-2 text-xl font-bold text-foreground tracking-tight">
+              <Logo className="h-7 w-7 text-foreground" />
+              <span>Techie<span className="text-primary">Tips</span></span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">
               Knowledge hub for Modern Data Analytics.

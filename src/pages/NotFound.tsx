@@ -6,7 +6,8 @@ const NotFound = () => {
   return (
     <Layout>
       <Helmet>
-        <title>404 - Page Not Found - DataBytes</title>
+        <title>404 - Page Not Found - TechieTips</title>
+        <meta name="robots" content="noindex" />
       </Helmet>
       
       <div className="container py-20 text-center">

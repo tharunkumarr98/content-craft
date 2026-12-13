@@ -28,7 +28,7 @@ const Newsletter = () => {
         
         <Button 
           onClick={handleSubscribe} 
-          className="h-12 px-6 gap-2 bg-teal hover:bg-teal/90 text-white shadow-sm"
+          className="h-12 px-6 gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
         >
           Subscribe via Email <ArrowRight className="h-4 w-4" />
         </Button>

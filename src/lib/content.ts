@@ -12,9 +12,21 @@ export interface ContentItem {
   content: string;
   type: ContentType;
   embedUrl?: string;
+  /** Report page shape for dashboard embeds, e.g. "16:9" (default) or "4:3". */
+  aspectRatio?: string;
   image?: string;      // optional cover/thumbnail image URL for cards
   series?: string;     // series name, e.g. "Fabric Pipelines"
   seriesOrder?: number; // position within the series (1-based)
+  featured?: boolean;  // `featured: true` in frontmatter shows the post in the home page's Featured row
+  coverImage?: string; // `image` from frontmatter, else the first image in the post (for featured cards and link previews)
+}
+
+// First image in a post's markdown, used as a fallback cover image.
+function firstImage(markdown: string): string | undefined {
+  const match = markdown.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?/) || markdown.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if (!match) return undefined;
+  const src = match[1];
+  return src.startsWith("http") || src.startsWith("/") ? src : `/${src}`;
 }
 
 // Import all markdown files from content directories at build time
@@ -70,9 +82,12 @@ function parseContentItems(
         content: markdownContent,
         type,
         embedUrl: data.embedUrl,
+        aspectRatio: data.aspectRatio,
         image: data.image,
         series: data.series,
         seriesOrder: data.seriesOrder != null ? Number(data.seriesOrder) : undefined,
+        featured: data.featured === true,
+        coverImage: data.image || firstImage(markdownContent),
       });
     } catch (error) {
       console.error(`Error parsing ${path}:`, error);

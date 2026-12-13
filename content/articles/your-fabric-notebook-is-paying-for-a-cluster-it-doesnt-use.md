@@ -1,7 +1,7 @@
 ---
 title: "Your Fabric Notebook Is Paying for a Cluster It Doesn’t Use"
 date: "2026-11-08"
-summary: "I show how a single DAX UDF function can cater all your numeric format string requirements."
+summary: "Default Spark settings make Fabric notebooks pay for compute they never use. I show how right-sizing them cuts CU usage by a large margin."
 tags: ["Fabric", "Notebook", "Capacity Consumption"]
 ---
 
